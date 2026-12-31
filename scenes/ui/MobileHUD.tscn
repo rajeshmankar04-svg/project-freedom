@@ -1,0 +1,583 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MobileHUD.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/TouchLookArea.gd" id="2_look"]
+[ext_resource type="Script" path="res://scripts/ui/VirtualJoystick.gd" id="3_joy"]
+[ext_resource type="Script" path="res://scripts/ui/TouchActionButton.gd" id="4_btn"]
+[ext_resource type="Script" path="res://scripts/ui/MiniMap.gd" id="5_map"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.07, 0.10, 0.15, 0.90)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.56, 0.18, 0.88)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[node name="MobileHUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="TouchLookArea" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_left = 0.42
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_look")
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="TopBar" type="HBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="MiniMap" type="Control" parent="SafeMargin/TopBar"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+script = ExtResource("5_map")
+
+[node name="InfoBox" type="VBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="SafeMargin/TopBar/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.74, 0.34, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_font_sizes/font_size = 18
+text = "Rajkamal Chowk"
+
+[node name="MoneyLabel" type="Label" parent="SafeMargin/TopBar/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.96, 0.62, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_font_sizes/font_size = 15
+text = "₹250  •  Landmarks: 0/5"
+
+[node name="FpsLabel" type="Label" parent="SafeMargin/TopBar/InfoBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.94, 0.98, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_font_sizes/font_size = 13
+text = "14:00  |  FPS: 60 (Medium)"
+
+[node name="MissionBox" type="VBoxContainer" parent="SafeMargin/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="MissionTitle" type="Label" parent="SafeMargin/TopBar/MissionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.34, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_font_sizes/font_size = 16
+text = "1/6: Welcome to Amravati"
+horizontal_alignment = 1
+
+[node name="MissionDesc" type="Label" parent="SafeMargin/TopBar/MissionBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.97, 0.99, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_font_sizes/font_size = 14
+text = "Walk north to Rajkamal Chowk center."
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="SafeMargin/TopBar"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 15
+text = "PAUSE"
+
+[node name="OnFootControls" type="Control" parent="SafeMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="SafeMargin/OnFootControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -225.0
+offset_right = 248.0
+offset_bottom = -4.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("3_joy")
+
+[node name="ActionCluster" type="Control" parent="SafeMargin/OnFootControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -255.0
+offset_top = -235.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JumpButton" type="Control" parent="SafeMargin/OnFootControls/ActionCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -102.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "JUMP"
+
+[node name="SprintButton" type="Control" parent="SafeMargin/OnFootControls/ActionCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -88.0
+offset_right = -114.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "RUN"
+toggle_mode = true
+
+[node name="InteractButton" type="Control" parent="SafeMargin/OnFootControls/ActionCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -106.0
+offset_top = -198.0
+offset_right = -24.0
+offset_bottom = -116.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "USE"
+
+[node name="VehicleControls" type="Control" parent="SafeMargin"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SteerCluster" type="Control" parent="SafeMargin/VehicleControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -126.0
+offset_right = 235.0
+offset_bottom = -8.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SteerLeftBtn" type="Control" parent="SafeMargin/VehicleControls/SteerCluster"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -102.0
+offset_right = 102.0
+offset_bottom = -4.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "◄"
+
+[node name="SteerRightBtn" type="Control" parent="SafeMargin/VehicleControls/SteerCluster"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 118.0
+offset_top = -102.0
+offset_right = 216.0
+offset_bottom = -4.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "►"
+
+[node name="PedalCluster" type="Control" parent="SafeMargin/VehicleControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -230.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="GasBtn" type="Control" parent="SafeMargin/VehicleControls/PedalCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -114.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "GAS"
+base_color = Color(0.14, 0.50, 0.24, 0.72)
+
+[node name="BrakeBtn" type="Control" parent="SafeMargin/VehicleControls/PedalCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -98.0
+offset_right = -120.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "BRK"
+base_color = Color(0.62, 0.16, 0.16, 0.72)
+
+[node name="HornBtn" type="Control" parent="SafeMargin/VehicleControls/PedalCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -196.0
+offset_top = -196.0
+offset_right = -122.0
+offset_bottom = -122.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "HORN"
+
+[node name="ExitBtn" type="Control" parent="SafeMargin/VehicleControls/PedalCluster"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -204.0
+offset_right = -14.0
+offset_bottom = -122.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("4_btn")
+button_text = "EXIT"
+base_color = Color(0.84, 0.44, 0.12, 0.78)
+
+[node name="SpeedBox" type="VBoxContainer" parent="SafeMargin/VehicleControls"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -72.0
+offset_right = 80.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="SpeedLabel" type="Label" parent="SafeMargin/VehicleControls/SpeedBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.56, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_font_sizes/font_size = 24
+text = "0 KM/H"
+horizontal_alignment = 1
+
+[node name="HpBar" type="ProgressBar" parent="SafeMargin/VehicleControls/SpeedBox"]
+custom_minimum_size = Vector2(140, 14)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="PromptLabel" type="Label" parent="SafeMargin"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.95, 1, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_font_sizes/font_size = 18
+text = "[USE] Interact"
+horizontal_alignment = 1
+
+[node name="ToastPanel" type="PanelContainer" parent="SafeMargin"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ToastLabel" type="Label" parent="SafeMargin/ToastPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.97, 0.9, 1)
+theme_override_font_sizes/font_size = 15
+text = "Welcome!"
+horizontal_alignment = 1
+
+[node name="FullMapOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.04, 0.07, 0.78)
+
+[node name="Center" type="CenterContainer" parent="FullMapOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MapCard" type="PanelContainer" parent="FullMapOverlay/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="FullMapOverlay/Center/MapCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapTitle" type="Label" parent="FullMapOverlay/Center/MapCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.76, 0.34, 1)
+theme_override_font_sizes/font_size = 20
+text = "AMRAVATI DISTRICT MAP  (White = You  •  Gold = Mission  •  Cyan = Vehicle)"
+horizontal_alignment = 1
+
+[node name="BigMap" type="Control" parent="FullMapOverlay/Center/MapCard/VBox"]
+custom_minimum_size = Vector2(460, 460)
+layout_mode = 2
+script = ExtResource("5_map")
+full_mode = true
+
+[node name="CloseMapBtn" type="Button" parent="FullMapOverlay/Center/MapCard/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "CLOSE MAP"
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.05, 0.08, 0.72)
+
+[node name="Center" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="PauseOverlay/Center"]
+custom_minimum_size = Vector2(490, 560)
+layout_mode = 2
+
+[node name="Card" type="PanelContainer" parent="PauseOverlay/Center/Scroll"]
+custom_minimum_size = Vector2(470, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/Center/Scroll/Card"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.34, 1)
+theme_override_font_sizes/font_size = 21
+text = "PROJECT FREEDOM — SETTINGS & GARAGE"
+horizontal_alignment = 1
+
+[node name="GarageLabel" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+text = "Summon Vehicle Nearby:"
+
+[node name="GarageGrid" type="GridContainer" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="Hatchback" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hatchback"
+
+[node name="Sedan" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sedan"
+
+[node name="SUV" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SUV"
+
+[node name="Sports" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sports"
+
+[node name="Motorcycle" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bike"
+
+[node name="Scooter" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox/GarageGrid"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Scooter"
+
+[node name="QualityRow" type="HBoxContainer" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+
+[node name="QualityLabel" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox/QualityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics"
+
+[node name="QualityOption" type="OptionButton" parent="PauseOverlay/Center/Scroll/Card/VBox/QualityRow"]
+custom_minimum_size = Vector2(220, 38)
+layout_mode = 2
+
+[node name="TimeRow" type="HBoxContainer" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox/TimeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Time of Day"
+
+[node name="TimeOption" type="OptionButton" parent="PauseOverlay/Center/Scroll/Card/VBox/TimeRow"]
+custom_minimum_size = Vector2(220, 38)
+layout_mode = 2
+
+[node name="RainCheck" type="CheckButton" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+text = "Rain Weather & Wet Roads"
+
+[node name="SensRow" type="HBoxContainer" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+
+[node name="SensLabel" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox/SensRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Camera Sensitivity"
+
+[node name="SensSlider" type="HSlider" parent="PauseOverlay/Center/Scroll/Card/VBox/SensRow"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+min_value = 2.0
+max_value = 14.0
+step = 0.5
+value = 5.5
+
+[node name="VolRow" type="HBoxContainer" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+
+[node name="VolLabel" type="Label" parent="PauseOverlay/Center/Scroll/Card/VBox/VolRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+
+[node name="VolSlider" type="HSlider" parent="PauseOverlay/Center/Scroll/Card/VBox/VolRow"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+max_value = 100.0
+step = 5.0
+value = 85.0
+
+[node name="InvertYCheck" type="CheckButton" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+layout_mode = 2
+text = "Invert Camera Vertical (Y)"
+
+[node name="ResetButton" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "RESET PLAYER TO SPAWN"
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/Center/Scroll/Card/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "RESUME GAME"
